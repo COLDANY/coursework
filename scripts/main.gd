@@ -37,10 +37,12 @@ func _ready() -> void:
 	_run_waves()
 
 func _draw() -> void:
-	draw_polyline(PackedVector2Array(PATH_POINTS), Color.DARK_GRAY, 40.0)
+	draw_rect(Rect2(0, 0, 1280, 720), Color(0.33, 0.58, 0.33))
+	draw_polyline(PackedVector2Array(PATH_POINTS), Color(0.45, 0.33, 0.2), 48.0)
+	draw_polyline(PackedVector2Array(PATH_POINTS), Color(0.78, 0.68, 0.46), 40.0)
 	var half := SLOT_SIZE / 2.0
 	for pos in SLOTS:
-		draw_rect(Rect2(pos.x - half, pos.y - half, SLOT_SIZE, SLOT_SIZE), Color(0.35, 0.35, 0.35), false, 3.0)
+		draw_rect(Rect2(pos.x - half, pos.y - half, SLOT_SIZE, SLOT_SIZE), Color(1, 1, 1, 0.5), false, 3.0)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if game_over:

@@ -4,11 +4,14 @@ extends PathFollow2D
 signal reached_end
 signal died(reward: int)
 
+const SPRITE_SIZE := 44.0
+
 var speed: float = 100.0
 var max_hp: int = 3
 var hp: int = 3
 var reward: int = 10
 var color: Color = Color.RED
+var texture: Texture2D
 var slow_factor: float = 1.0
 var slow_left: float = 0.0
 var dead: bool = false
@@ -19,6 +22,7 @@ func setup(data: Dictionary) -> void:
 	hp = data.hp
 	reward = data.reward
 	color = data.color
+	texture = load(data.sprite) as Texture2D
 
 func _ready() -> void:
 	add_to_group("enemies")
@@ -53,8 +57,13 @@ func apply_slow(factor: float, duration: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	var body := color if slow_factor >= 1.0 else color.lerp(Color.CYAN, 0.6)
-	draw_circle(Vector2.ZERO, 14, body)
+	var slowed := slow_factor < 1.0
+	if texture:
+		var h := SPRITE_SIZE / 2.0
+		var tint := Color(0.55, 0.85, 1.0) if slowed else Color.WHITE
+		draw_texture_rect(texture, Rect2(-h, -h, SPRITE_SIZE, SPRITE_SIZE), false, tint)
+	else:
+		draw_circle(Vector2.ZERO, 14, color.lerp(Color.CYAN, 0.6) if slowed else color)
 	var ratio := float(hp) / float(max_hp)
-	draw_rect(Rect2(-14, -24, 28, 4), Color(0, 0, 0, 0.6))
-	draw_rect(Rect2(-14, -24, 28 * ratio, 4), Color.LIME_GREEN)
+	draw_rect(Rect2(-14, -32, 28, 4), Color(0, 0, 0, 0.6))
+	draw_rect(Rect2(-14, -32, 28 * ratio, 4), Color.LIME_GREEN)
