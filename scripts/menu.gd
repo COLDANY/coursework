@@ -1,7 +1,6 @@
 extends Control
 
 func _ready() -> void:
-	size = Vector2(1280, 720)
 
 	var bg := ColorRect.new()
 	bg.color = Color(0.12, 0.14, 0.18)
@@ -9,7 +8,9 @@ func _ready() -> void:
 	add_child(bg)
 
 	_add_label("Tower Defense", Vector2(0, 120), 80)
-	_add_label("Лучший счёт: %d" % SaveData.load_best(), Vector2(0, 250), 32)
+	var best := SaveData.load_best()
+	var record := "Лучший счёт: %d" % best if best >= 0 else "Не удалось прочитать рекорд"
+	_add_label(record, Vector2(0, 250), 32)
 	_add_button("Играть", Vector2(490, 340), func(): get_tree().change_scene_to_file("res://scenes/main.tscn"))
 	_add_button("Выход", Vector2(490, 460), func(): get_tree().quit())
 

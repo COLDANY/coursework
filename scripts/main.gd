@@ -114,9 +114,17 @@ func _end_game(text: String, won: bool = false) -> void:
 	var sub := ""
 	if won:
 		var score := lives * 100 + gold
-		var is_record := SaveData.save_best(score)
-		sub = "Счёт: %d%s" % [score, "  (новый рекорд!)" if is_record else ""]
+		sub = _score_text(score, SaveData.save_best(score))
 	hud.show_result(text, sub)
+
+static func _score_text(score: int, result: SaveData.Result) -> String:
+	var text := "Счёт: %d" % score
+	match result:
+		SaveData.Result.SAVED:
+			return text + "  (новый рекорд!)"
+		SaveData.Result.ERROR:
+			return text + "  (не удалось сохранить рекорд)"
+	return text
 
 func _restart() -> void:
 	get_tree().paused = false
